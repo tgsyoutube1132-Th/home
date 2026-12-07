@@ -1,12 +1,15 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tra cứu căn hộ</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: thanh tìm kiếm + bộ lọc ở trên, danh sách tin dạng thẻ ngang bên dưới, bấm "Chi tiết" để mở rộng tại chỗ */
 :root {
+  color-scheme: light;
   --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --bg: #f4f6f5;
   --surface: #ffffff;
@@ -23,10 +26,12 @@
   --info-bg: #dde9fb; --info-fg: #1d4a8f;
   --off-bg: #e6e9e8; --off-fg: #4b5551;
   --tile-l: 86%;
+  --tile-fg-l: 32%;
   --shadow: 0 1px 2px rgba(20, 40, 35, .06), 0 4px 14px rgba(20, 40, 35, .05);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
+    color-scheme: dark;
     --bg: #101614;
     --surface: #18211e;
     --surface-2: #202b27;
@@ -42,47 +47,30 @@
     --info-bg: #1b2f52; --info-fg: #9cc0f5;
     --off-bg: #2a3330; --off-fg: #aab6b1;
     --tile-l: 24%;
+    --tile-fg-l: 70%;
     --shadow: none;
-    color-scheme: dark;
   }
-}
-:root[data-theme="dark"] {
-  --bg: #101614;
-  --surface: #18211e;
-  --surface-2: #202b27;
-  --fg: #e8efec;
-  --muted: #98a8a1;
-  --line: #2b3834;
-  --accent: #45c2a8;
-  --accent-fg: #07201a;
-  --accent-soft: #1b3a33;
-  --price: #ff8466;
-  --ok-bg: #173a27; --ok-fg: #7fe0a6;
-  --warn-bg: #43350f; --warn-fg: #f2cc72;
-  --info-bg: #1b2f52; --info-fg: #9cc0f5;
-  --off-bg: #2a3330; --off-fg: #aab6b1;
-  --tile-l: 24%;
-  --shadow: none;
-  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font);
   font-size: 15px;
   line-height: 1.5;
-  padding-block: 0 48px;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .wrap { max-width: 1040px; margin: 0 auto; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* header */
 .top {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   flex-wrap: wrap; padding-block: 16px;
@@ -92,17 +80,20 @@ button { cursor: pointer; }
   width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--accent-fg);
   display: grid; place-items: center;
 }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .btn {
   border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
   padding: 9px 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;
 }
 .btn:hover { border-color: var(--accent); }
+.btn:disabled { opacity: .6; cursor: default; }
 .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
 .btn-primary:hover { filter: brightness(1.06); }
 .btn-ghost { background: transparent; }
 .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+.danger { color: var(--price); }
+.codebox { width: 130px; height: 40px; }
 
-/* search panel */
 .panel {
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: var(--shadow); padding: 16px; display: grid; gap: 12px;
@@ -111,18 +102,16 @@ button { cursor: pointer; }
 .searchbox { flex: 1 1 260px; min-width: 0; position: relative; }
 .searchbox svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .searchbox input { padding-left: 40px; }
-input[type="search"], input[type="number"], input[type="text"], textarea, select {
+input[type="search"], input[type="number"], input[type="text"], input[type="password"], textarea, select {
   width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
   padding: 10px 12px; min-width: 0; height: 42px;
 }
-input::placeholder { color: var(--muted); }
+input::placeholder, textarea::placeholder { color: var(--muted); }
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .field { display: grid; gap: 4px; min-width: 0; }
 .field label { font-size: 12px; color: var(--muted); font-weight: 500; }
 .range { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
-/* add form + toast */
-.danger { color: var(--price); }
 .pricebox { text-align: right; }
 .psub { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .pricebox { text-align: left; } }
@@ -130,7 +119,6 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
 .addform { display: grid; gap: 12px; }
 .formhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .formhead h2 { margin: 0; font-size: 16px; font-weight: 600; }
-.hint { margin: 0; font-size: 13px; color: var(--muted); }
 .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 12px; }
 .span-all { grid-column: 1 / -1; }
 .formfoot { display: flex; gap: 12px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
@@ -145,7 +133,6 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
 .toast.show { display: block; }
 .toast.bad { background: var(--warn-bg); color: var(--warn-fg); }
 
-/* source banner */
 .note {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   margin-top: 14px; padding: 10px 14px; border-radius: 10px;
@@ -154,7 +141,6 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
 .note b { font-weight: 600; }
 .err { background: var(--warn-bg); color: var(--warn-fg); }
 
-/* status chips + sort */
 .bar {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   margin: 22px 0 12px;
@@ -171,7 +157,6 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
 .count { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 .count b { color: var(--fg); font-variant-numeric: tabular-nums; }
 
-/* listing cards */
 .list { display: grid; gap: 12px; }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
@@ -179,11 +164,9 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
 }
 .tile {
   background: hsl(var(--h) 38% var(--tile-l));
+  color: hsl(var(--h) 45% var(--tile-fg-l));
   display: grid; place-items: center; position: relative; min-height: 150px;
-  color: hsl(var(--h) 45% 32%);
 }
-:root[data-theme="dark"] .tile { color: hsl(var(--h) 45% 70%); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile { color: hsl(var(--h) 45% 70%); } }
 .tile .floors {
   position: absolute; left: 10px; bottom: 10px; background: var(--surface); color: var(--fg);
   border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
@@ -222,7 +205,8 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header class="top">
     <div class="brand">
@@ -231,7 +215,8 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
       </span>
       Tra cứu căn hộ
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap">
+    <div class="tools">
+      <input type="password" id="codeInput" class="codebox" placeholder="Mã nhóm" aria-label="Mã nhóm" autocomplete="off" hidden>
       <button type="button" class="btn btn-primary" id="addBtn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Thêm căn
@@ -239,13 +224,13 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
       <input type="file" id="file" accept=".xlsx,.xls,.csv" class="sr">
       <label for="file" class="btn" id="uploadBtn" tabindex="0">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
-        <span id="uploadTxt">Tải file Excel</span>
+        Nhập từ Excel
       </label>
-      <button type="button" class="btn" id="exportBtn" hidden>
+      <button type="button" class="btn" id="exportBtn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>
         Xuất Excel
       </button>
-      <button type="button" class="btn" id="copyBtn" hidden>Sao chép để dán vào Excel</button>
+      <button type="button" class="btn" id="refreshBtn" hidden>Làm mới</button>
     </div>
   </header>
 
@@ -257,7 +242,6 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
         <h2>Thêm căn mới</h2>
         <button type="button" class="btn btn-sm btn-ghost" id="addClose">Đóng</button>
       </div>
-      <p class="hint" id="addHint">Đang xem dữ liệu mẫu. Khi lưu căn đầu tiên, dữ liệu mẫu sẽ được thay bằng danh sách của bạn.</p>
       <div class="fgrid">
         <div class="field span-all"><label for="aName">Tên *</label><input type="text" id="aName" placeholder="Tên dự án hoặc căn hộ"></div>
         <div class="field"><label for="aInv">Chủ đầu tư</label><input type="text" id="aInv" list="dlInv"></div>
@@ -284,7 +268,7 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
       <datalist id="dlInv"></datalist><datalist id="dlLoc"></datalist><datalist id="dlSrc"></datalist>
       <div class="formfoot">
         <span class="ferr" id="aErr" role="alert"></span>
-        <button type="submit" class="btn btn-primary">Lưu căn này</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">Lưu căn này</button>
       </div>
     </form>
   </section>
@@ -348,46 +332,151 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="config.js"></script>
 <script>
 (function () {
-  var SAMPLE = [
-    { name: "Vinhomes Smart City", investor: "Vinhomes", location: "Nam Từ Liêm, Hà Nội", floors: 35, status: "Đang mở bán", price: 55000000, position: "Gần ga metro, cách trung tâm 12 km", contact: "0901 234 567 (Anh Nam)", source: "Facebook", note: "Có hồ bơi, trường học nội khu" },
-    { name: "The Terra An Hưng", investor: "Văn Phú Invest", location: "Hà Đông, Hà Nội", floors: 30, status: "Đã bàn giao", price: 38000000, position: "Mặt đường Tố Hữu", contact: "0987 654 321 (Chị Lan)", source: "Website", note: "Còn 5 căn 2PN" },
-    { name: "Masteri Centre Point", investor: "Masterise Homes", location: "Quận 9, TP.HCM", floors: 40, status: "Sắp mở bán", price: 60000000, position: "Gần Vành đai 3", contact: "0912 345 678", source: "Zalo", note: "" },
-    { name: "Imperia Smart City", investor: "SDI Corp", location: "Nam Từ Liêm, Hà Nội", floors: 33, status: "Đang mở bán", price: 48000000, position: "Trong khu đô thị, gần công viên", contact: "0933 111 222 (Anh Hải)", source: "Facebook", note: "Căn góc, view hồ" },
-    { name: "Lumi Hanoi", investor: "Capitaland", location: "Nam Từ Liêm, Hà Nội", floors: 38, status: "Đã bán hết", price: 52000000, position: "Đường Lê Đức Thọ", contact: "0966 777 888", source: "Website", note: "Chỉ còn nhận ký gửi" },
-    { name: "Eco Green Sài Gòn", investor: "Xuân Mai Corp", location: "Quận 7, TP.HCM", floors: 25, status: "Đã bàn giao", price: 42000000, position: "Gần cầu Nguyễn Văn Cừ", contact: "0944 555 666 (Chị Mai)", source: "Giới thiệu", note: "Nhà hoàn thiện cơ bản" },
-    { name: "Sun Grand City Ancora", investor: "Sun Group", location: "Hoàn Kiếm, Hà Nội", floors: 28, status: "Đang mở bán", price: 150000000, position: "Phố Lương Yên, gần sông Hồng", contact: "0977 123 456", source: "Facebook", note: "Căn cao cấp, bàn giao nội thất" },
-    { name: "Hateco Xuân Phương", investor: "Hateco Group", location: "Nam Từ Liêm, Hà Nội", floors: 22, status: "Sắp mở bán", price: 35000000, position: "Gần đại lộ Thăng Long", contact: "0922 888 999 (Anh Quân)", source: "Zalo", note: "Giá tạm tính, chưa chốt" }
-  ];
-  [75, 68, 82, 70, 90, 65, 110, 60].forEach(function (a, i) { SAMPLE[i].area = a; SAMPLE[i].total = a * SAMPLE[i].price; });
-
-  var KEY = "tra-cuu-can-ho-v1";
+  var API = String((window.CONFIG && window.CONFIG.API_URL) || "").trim();
+  var CODE_KEY = "tra-cuu-can-ho-code";
   var PAGE = 10;
-  var state = { rows: SAMPLE, label: "", sample: true, status: "", shown: PAGE, open: {}, revealed: {}, dirty: false, mode: "", loaded: false, canWrite: null };
 
+  var SAMPLE = [
+    { name: "Vinhomes Smart City", investor: "Vinhomes", location: "Nam Từ Liêm, Hà Nội", floors: 35, status: "Đang mở bán", area: 75, price: 55000000, position: "Gần ga metro, cách trung tâm 12 km", contact: "0901 234 567 (Anh Nam)", source: "Facebook", note: "Có hồ bơi, trường học nội khu" },
+    { name: "The Terra An Hưng", investor: "Văn Phú Invest", location: "Hà Đông, Hà Nội", floors: 30, status: "Đã bàn giao", area: 68, price: 38000000, position: "Mặt đường Tố Hữu", contact: "0987 654 321 (Chị Lan)", source: "Website", note: "Còn 5 căn 2PN" },
+    { name: "Masteri Centre Point", investor: "Masterise Homes", location: "Quận 9, TP.HCM", floors: 40, status: "Sắp mở bán", area: 82, price: 60000000, position: "Gần Vành đai 3", contact: "0912 345 678", source: "Zalo", note: "" },
+    { name: "Imperia Smart City", investor: "SDI Corp", location: "Nam Từ Liêm, Hà Nội", floors: 33, status: "Đang mở bán", area: 70, price: 48000000, position: "Trong khu đô thị, gần công viên", contact: "0933 111 222 (Anh Hải)", source: "Facebook", note: "Căn góc, view hồ" },
+    { name: "Lumi Hanoi", investor: "Capitaland", location: "Nam Từ Liêm, Hà Nội", floors: 38, status: "Đã bán hết", area: 90, price: 52000000, position: "Đường Lê Đức Thọ", contact: "0966 777 888", source: "Website", note: "Chỉ còn nhận ký gửi" },
+    { name: "Eco Green Sài Gòn", investor: "Xuân Mai Corp", location: "Quận 7, TP.HCM", floors: 25, status: "Đã bàn giao", area: 65, price: 42000000, position: "Gần cầu Nguyễn Văn Cừ", contact: "0944 555 666 (Chị Mai)", source: "Giới thiệu", note: "Nhà hoàn thiện cơ bản" },
+    { name: "Sun Grand City Ancora", investor: "Sun Group", location: "Hoàn Kiếm, Hà Nội", floors: 28, status: "Đang mở bán", area: 110, price: 150000000, position: "Phố Lương Yên, gần sông Hồng", contact: "0977 123 456", source: "Facebook", note: "Căn cao cấp, bàn giao nội thất" },
+    { name: "Hateco Xuân Phương", investor: "Hateco Group", location: "Nam Từ Liêm, Hà Nội", floors: 22, status: "Sắp mở bán", area: 60, price: 35000000, position: "Gần đại lộ Thăng Long", contact: "0922 888 999 (Anh Quân)", source: "Zalo", note: "Giá tạm tính, chưa chốt" }
+  ].map(function (r, i) { r.id = "s" + i; r.total = r.area * r.price; return r; });
+
+  var state = { rows: [], loaded: false, error: "", status: "", shown: PAGE, open: {}, revealed: {}, code: "" };
   var $ = function (id) { return document.getElementById(id); };
 
+  try { state.code = localStorage.getItem(CODE_KEY) || ""; } catch (e) {}
+
+  /* ---------- tiện ích ---------- */
   function norm(s) {
     return String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "")
       .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/\s+/g, " ").trim();
   }
-
-  /* ---- storage (chỉ để nhớ file đã tải lên trong trình duyệt này) ---- */
-  function saveLocal() {
-    try { localStorage.setItem(KEY, JSON.stringify({ rows: state.rows, label: state.label })); } catch (e) {}
+  function toNum(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    var s = String(v).replace(/[^\d.,-]/g, "");
+    if (!s) return null;
+    s = s.replace(/[.,](?=\d{3}(\D|$))/g, "");
+    var n = parseFloat(s.replace(",", "."));
+    return isFinite(n) ? n : null;
   }
-  function loadLocal() {
+  function str(v) { return v == null ? "" : String(v).trim(); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function icon(path, size) {
+    var s = size || 14, w = document.createElement("span");
+    w.style.display = "inline-flex";
+    w.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>";
+    return w;
+  }
+  var ICON = {
+    pin: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    biz: '<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/>',
+    nav: '<path d="m3 11 18-8-8 18-2-8-8-2z"/>'
+  };
+
+  function fmtNum(v) { return v.toLocaleString("vi-VN", { maximumFractionDigits: 2 }); }
+  function fmtPrice(v) {
+    if (v == null) return "Liên hệ";
+    if (v >= 1e9) return fmtNum(v / 1e9) + " tỷ";
+    return fmtNum(v / 1e6) + " triệu/m²";
+  }
+  function fmtMoney(v) {
+    if (v >= 1e9) return fmtNum(v / 1e9) + " tỷ";
+    return fmtNum(v / 1e6) + " triệu";
+  }
+  function statusClass(s) {
+    var n = norm(s);
+    if (n.indexOf("dang") === 0) return "b-ok";
+    if (n.indexOf("sap") === 0) return "b-warn";
+    if (n.indexOf("ban giao") > -1) return "b-info";
+    return "b-off";
+  }
+  function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+  function maskPhone(s) {
+    var left = 3, c = s.split("");
+    for (var i = c.length - 1; i >= 0 && left > 0; i--) if (/\d/.test(c[i])) { c[i] = "•"; left--; }
+    return c.join("");
+  }
+  function selectText(node) {
+    try { var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  }
+
+  var toastTimer;
+  function toast(msg, bad) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "toast show" + (bad ? " bad" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = "toast"; }, 4500);
+  }
+
+  /* ---------- dữ liệu: Google Sheets qua Apps Script ---------- */
+  function normRow(o) {
+    var r = {
+      id: str(o.id), name: str(o.name), investor: str(o.investor), location: str(o.location),
+      floors: toNum(o.floors), status: str(o.status), area: toNum(o.area), price: toNum(o.price),
+      total: toNum(o.total), position: str(o.position), contact: str(o.contact), source: str(o.source),
+      note: str(o.note), added: str(o.added)
+    };
+    if (r.total == null && r.area != null && r.price != null) r.total = r.area * r.price;
+    return r;
+  }
+
+  async function refresh() {
+    if (!API) return;
     try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return;
-      var d = JSON.parse(raw);
-      if (d && Array.isArray(d.rows) && d.rows.length) { state.rows = d.rows; state.label = d.label || "file Excel"; state.sample = false; }
-    } catch (e) {}
+      var res = await fetch(API, { cache: "no-store" });
+      var j = await res.json();
+      if (!j || !j.ok) throw new Error("bad");
+      state.rows = (j.rows || []).map(normRow);
+      state.loaded = true; state.error = "";
+      render();
+    } catch (e) {
+      if (!state.loaded) {
+        state.error = "Không đọc được Google Sheets. Kiểm tra link trong config.js và quyền truy cập \"Bất kỳ ai\" của Web app.";
+        render();
+      } else {
+        toast("Không làm mới được danh sách. Sẽ thử lại sau.", true);
+      }
+    }
   }
-  function clearLocal() { try { localStorage.removeItem(KEY); } catch (e) {} }
 
-  /* ---- đọc Excel ---- */
+  async function post(payload) {
+    var j;
+    try {
+      var res = await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ code: state.code }, payload)) });
+      j = await res.json();
+    } catch (e) { throw new Error("network"); }
+    if (!j || !j.ok) throw new Error((j && j.error) || "failed");
+    return j;
+  }
+  function apiError(e) {
+    var c = e && e.message;
+    if (c === "wrong_code") { $("codeInput").focus(); return "Mã nhóm không đúng."; }
+    if (c === "network") return "Không kết nối được Google Sheets. Kiểm tra mạng và link trong config.js.";
+    return "Không lưu được. Thử lại sau.";
+  }
+  function needCode() {
+    if (!API) return true;
+    if (!state.code) { toast("Nhập mã nhóm ở ô trên cùng trước.", true); $("codeInput").focus(); return false; }
+    return true;
+  }
+
+  /* ---------- đọc file Excel ---------- */
   var HEAD = {
     "ten": "name", "ten du an": "name", "ten can ho": "name",
     "chu dau tu": "investor", "cdt": "investor",
@@ -402,18 +491,6 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     "nguon": "source",
     "note": "note", "ghi chu": "note"
   };
-
-  function toNum(v) {
-    if (v == null || v === "") return null;
-    if (typeof v === "number") return isFinite(v) ? v : null;
-    var s = String(v).replace(/[^\d.,-]/g, "");
-    if (!s) return null;
-    s = s.replace(/[.,](?=\d{3}(\D|$))/g, "");
-    var n = parseFloat(s.replace(",", "."));
-    return isFinite(n) ? n : null;
-  }
-  function toStr(v) { return v == null ? "" : String(v).trim(); }
-
   function parseSheet(ws) {
     var json = XLSX.utils.sheet_to_json(ws, { defval: "", raw: true });
     var out = [];
@@ -423,80 +500,64 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
         var f = HEAD[norm(k)];
         if (!f) return;
         if (f === "floors" || f === "price" || f === "area" || f === "total") o[f] = toNum(r[k]);
-        else o[f] = toStr(r[k]);
+        else o[f] = str(r[k]);
       });
       if (o.total == null && o.area != null && o.price != null) o.total = o.area * o.price;
       if (o.name) out.push(o);
     });
     return out;
   }
-
   function handleFile(file) {
     if (!file) return;
-    if (typeof XLSX === "undefined") { showNote("Không tải được thư viện đọc Excel. Kiểm tra kết nối mạng rồi thử lại.", true); return; }
+    if (typeof XLSX === "undefined") { toast("Không tải được thư viện đọc Excel. Kiểm tra mạng rồi thử lại.", true); return; }
     var rd = new FileReader();
     rd.onload = function (e) {
       try {
         var wb = XLSX.read(e.target.result, { type: "array" });
-        var sheetName = wb.SheetNames.filter(function (n) { return norm(n) === "du lieu"; })[0] || wb.SheetNames[0];
-        var rows = parseSheet(wb.Sheets[sheetName]);
-        if (!rows.length) { showNote("Không đọc được dòng dữ liệu nào. Hãy giữ nguyên dòng tiêu đề của file mẫu (Tên, Chủ đầu tư, Địa điểm...).", true); return; }
-        if (state.mode === "db") { importRows(rows); return; }
-        state.rows = rows; state.label = file.name; state.sample = false;
-        state.status = ""; state.shown = PAGE; state.open = {}; state.revealed = {};
-        state.dirty = false;
-        saveLocal(); resetFilters(true); render();
+        var name = wb.SheetNames.filter(function (n) { return norm(n) === "du lieu"; })[0] || wb.SheetNames[0];
+        var rows = parseSheet(wb.Sheets[name]);
+        if (!rows.length) { toast("Không đọc được dòng nào. Giữ nguyên dòng tiêu đề của file mẫu (Tên, Chủ đầu tư, Địa điểm...).", true); return; }
+        importRows(rows);
       } catch (err) {
-        showNote("File không đọc được. Dùng file .xlsx hoặc .csv theo mẫu.", true);
+        toast("File không đọc được. Dùng file .xlsx hoặc .csv theo mẫu.", true);
       }
     };
     rd.readAsArrayBuffer(file);
   }
 
-  /* ---- hiển thị ---- */
-  function fmtPrice(v) {
-    if (v == null) return "Liên hệ";
-    if (v >= 1e9) return (v / 1e9).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " tỷ";
-    return (v / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + " triệu/m²";
-  }
-  function fmtNum(v) { return v.toLocaleString("vi-VN", { maximumFractionDigits: 2 }); }
-  function fmtMoney(v) {
-    if (v >= 1e9) return fmtNum(v / 1e9) + " tỷ";
-    return fmtNum(v / 1e6) + " triệu";
-  }
-  function statusClass(s) {
-    var n = norm(s);
-    if (n.indexOf("dang") === 0) return "b-ok";
-    if (n.indexOf("sap") === 0) return "b-warn";
-    if (n.indexOf("ban giao") > -1) return "b-info";
-    return "b-off";
-  }
-  function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
-  function maskPhone(s) {
-    var left = 3, chars = s.split("");
-    for (var i = chars.length - 1; i >= 0 && left > 0; i--) if (/\d/.test(chars[i])) { chars[i] = "•"; left--; }
-    return chars.join("");
-  }
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  }
-  function svg(path, size) {
-    var s = size || 14;
-    var w = document.createElement("span");
-    w.style.display = "inline-flex";
-    w.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>";
-    return w;
-  }
-  var ICON = {
-    pin: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
-    biz: '<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/>',
-    src: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
-    nav: '<path d="m3 11 18-8-8 18-2-8-8-2z"/>'
-  };
+  function keyOf(r) { return norm(r.name) + "|" + norm(r.location); }
+  async function importRows(rows) {
+    var have = {};
+    state.rows.forEach(function (r) { have[keyOf(r)] = 1; });
+    var fresh = rows.filter(function (r) { var k = keyOf(r); if (have[k]) return false; have[k] = 1; return true; });
+    var skipped = rows.length - fresh.length;
+    if (!fresh.length) { toast("Cả " + rows.length + " căn trong file đã có trong danh sách.", true); return; }
+    var note = skipped ? ", bỏ qua " + skipped + " căn đã có." : ".";
 
+    if (!API) {
+      fresh.slice().reverse().forEach(function (r, i) { r.id = "m" + Date.now() + "-" + i; state.rows.unshift(r); });
+      render();
+      toast("Đã nhập " + fresh.length + " căn (chỉ lưu tạm, chưa kết nối Google Sheets)" + note);
+      return;
+    }
+    if (!needCode()) return;
+    var ordered = fresh.slice().reverse(), done = 0;
+    try {
+      for (var i = 0; i < ordered.length; i += 100) {
+        var chunk = ordered.slice(i, i + 100);
+        await post({ action: "import", rows: chunk });
+        done += chunk.length;
+        toast("Đang nhập " + done + "/" + ordered.length + "...");
+      }
+      await refresh();
+      toast("Đã nhập " + done + " căn" + note);
+    } catch (e) {
+      await refresh();
+      toast(apiError(e) + " Đã nhập " + done + "/" + ordered.length + " căn.", true);
+    }
+  }
+
+  /* ---------- bộ lọc ---------- */
   function setOptions(sel, label, values, current) {
     sel.innerHTML = "";
     var o = el("option", "", label); o.value = ""; sel.appendChild(o);
@@ -507,12 +568,6 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     var m = {};
     state.rows.forEach(function (r) { if (r[key]) m[r[key]] = 1; });
     return Object.keys(m).sort(function (a, b) { return a.localeCompare(b, "vi"); });
-  }
-  function fillFilters() {
-    setOptions($("fLoc"), "Tất cả địa điểm", uniq("location"), $("fLoc").value);
-    setOptions($("fInv"), "Tất cả chủ đầu tư", uniq("investor"), $("fInv").value);
-    setOptions($("fSrc"), "Tất cả nguồn", uniq("source"), $("fSrc").value);
-    fillLists();
   }
   function fillLists() {
     var fill = function (id, vals) {
@@ -525,41 +580,37 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     ["Facebook", "Website", "Zalo", "Giới thiệu", "Khác"].forEach(function (v) { if (s.indexOf(v) < 0) s.push(v); });
     fill("dlSrc", s);
   }
+  function fillFilters() {
+    setOptions($("fLoc"), "Tất cả địa điểm", uniq("location"), $("fLoc").value);
+    setOptions($("fInv"), "Tất cả chủ đầu tư", uniq("investor"), $("fInv").value);
+    setOptions($("fSrc"), "Tất cả nguồn", uniq("source"), $("fSrc").value);
+    fillLists();
+  }
 
   function showNote(msg, isErr) {
     var n = $("note");
     n.className = "note" + (isErr ? " err" : "");
     n.innerHTML = "";
     n.appendChild(el("span", "", msg));
+    if (isErr && API) {
+      var b = el("button", "btn btn-sm", "Thử lại");
+      b.type = "button";
+      b.onclick = function () { state.error = ""; render(); refresh(); };
+      n.appendChild(b);
+    }
   }
   function renderNote() {
     var n = $("note");
     n.className = "note";
     n.innerHTML = "";
     var t = el("span");
-    if (state.mode === "db") {
+    if (API) {
       t.appendChild(el("b", "", state.rows.length + " căn"));
-      t.appendChild(document.createTextNode(" · dữ liệu dùng chung, ai thêm là mọi người thấy ngay" + (state.canWrite === false ? " · Bạn chỉ có quyền xem" : "")));
-      n.appendChild(t);
-      return;
-    }
-    if (state.sample) {
-      t.innerHTML = "<b>Đang xem dữ liệu mẫu.</b> Bấm \"Tải file Excel\" để thay bằng danh sách của bạn. Muốn dùng chung cho cả nhóm, hãy mở trang bằng tài khoản Claude đã được chia sẻ.";
-      n.appendChild(t);
+      t.appendChild(document.createTextNode(" · dữ liệu từ Google Sheets, tự cập nhật mỗi phút"));
     } else {
-      t.appendChild(el("b", "", state.rows.length + " căn"));
-      t.appendChild(document.createTextNode(" · "));
-      t.appendChild(el("b", "", state.label));
-      if (state.dirty) t.appendChild(el("b", "", " · Chưa xuất ra Excel"));
-      n.appendChild(t);
-      var b = el("button", "btn btn-sm btn-ghost", "Bỏ danh sách, dùng dữ liệu mẫu");
-      b.type = "button";
-      b.onclick = function () {
-        state.rows = SAMPLE; state.sample = true; state.label = ""; state.dirty = false; state.status = ""; state.open = {}; state.revealed = {};
-        clearLocal(); resetFilters(true); render();
-      };
-      n.appendChild(b);
+      t.innerHTML = "<b>Chưa kết nối Google Sheets.</b> Đang hiển thị dữ liệu mẫu, thay đổi chỉ lưu tạm trong trang này. Xem README để kết nối.";
     }
+    n.appendChild(t);
   }
 
   function getFiltered() {
@@ -568,7 +619,7 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     var pMin = parseFloat($("pMin").value), pMax = parseFloat($("pMax").value);
     var tMin = parseFloat($("tMin").value), tMax = parseFloat($("tMax").value);
     var sMin = parseFloat($("sMin").value), sMax = parseFloat($("sMax").value);
-    return state.rows.map(function (r, i) { r._i = r._id || i; return r; }).filter(function (r) {
+    return state.rows.map(function (r, i) { r._i = r.id || i; return r; }).filter(function (r) {
       if (loc && r.location !== loc) return false;
       if (inv && r.investor !== inv) return false;
       if (src && r.source !== src) return false;
@@ -585,7 +636,6 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
       return true;
     });
   }
-
   function sortRows(rows) {
     var s = $("sort").value, a = rows.slice();
     var nz = function (v, d) { return v == null ? d : v; };
@@ -614,13 +664,14 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
       b.setAttribute("aria-pressed", String(state.status === value));
       b.appendChild(document.createTextNode(label));
       b.appendChild(el("small", "", String(n)));
-      b.onclick = function () { state.status = value; state.shown = PAGE; render(); };
+      b.onclick = function () { state.status = value; state.shown = PAGE; render(true); };
       wrap.appendChild(b);
     }
     add("Tất cả", "", base.length);
     keys.forEach(function (k) { add(k, k === "Chưa rõ" ? "__none" : k, counts[k]); });
   }
 
+  /* ---------- thẻ căn hộ ---------- */
   function card(r) {
     var c = el("article", "card");
     var tile = el("div", "tile");
@@ -648,9 +699,10 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     b.appendChild(head);
 
     var meta = el("div", "meta");
-    if (r.location) { var m1 = el("span"); m1.appendChild(svg(ICON.pin)); m1.appendChild(el("span", "", r.location)); meta.appendChild(m1); }
-    if (r.investor) { var m2 = el("span"); m2.appendChild(svg(ICON.biz)); m2.appendChild(el("span", "", r.investor)); meta.appendChild(m2); }
-    if (r.position) { var m3 = el("span"); m3.appendChild(svg(ICON.nav)); m3.appendChild(el("span", "", r.position)); meta.appendChild(m3); }
+    [[ICON.pin, r.location], [ICON.biz, r.investor], [ICON.nav, r.position]].forEach(function (p) {
+      if (!p[1]) return;
+      var m = el("span"); m.appendChild(icon(p[0])); m.appendChild(el("span", "", p[1])); meta.appendChild(m);
+    });
     b.appendChild(meta);
 
     var badges = el("div", "badges");
@@ -681,18 +733,24 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     dt.setAttribute("aria-expanded", String(open));
     dt.onclick = function () { state.open[r._i] = !state.open[r._i]; render(true); };
     act.appendChild(dt);
-    if (state.mode === "db" && state.canWrite !== false && r._id) {
+
+    if (r.id) {
       var del = el("button", "btn btn-sm btn-ghost danger", "Xóa");
       del.type = "button";
       var armed = false, tm;
-      del.onclick = function () {
+      del.onclick = async function () {
         if (!armed) {
           armed = true; del.textContent = "Bấm lại để xóa";
           tm = setTimeout(function () { armed = false; del.textContent = "Xóa"; }, 4000);
           return;
         }
         clearTimeout(tm);
-        col.doc(r._id).delete().then(function () { toast("Đã xóa \"" + r.name + "\"."); }, function (e) { toast(writeError(e), true); });
+        if (!needCode()) { armed = false; del.textContent = "Xóa"; return; }
+        try {
+          if (API) { await post({ action: "delete", id: r.id }); await refresh(); }
+          else { state.rows = state.rows.filter(function (x) { return x.id !== r.id; }); render(); }
+          toast("Đã xóa \"" + r.name + "\".");
+        } catch (e) { armed = false; del.textContent = "Xóa"; toast(apiError(e), true); }
       };
       act.appendChild(del);
     }
@@ -701,11 +759,12 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     if (open) {
       var d = el("div", "detail");
       var dl = el("dl");
+      var added = r.added && !isNaN(Date.parse(r.added)) ? new Date(r.added).toLocaleDateString("vi-VN") : "";
       [["Tên", r.name], ["Chủ đầu tư", r.investor], ["Địa điểm", r.location], ["Số tầng", r.floors], ["Trạng thái", r.status],
        ["Diện tích", r.area == null ? "" : fmtNum(r.area) + " m²"],
        ["Giá tiền", r.price == null ? "" : fmtPrice(r.price) + " (" + r.price.toLocaleString("vi-VN") + " đ)"],
        ["Tổng tiền", r.total == null ? "" : fmtMoney(r.total) + " (" + Math.round(r.total).toLocaleString("vi-VN") + " đ)"],
-       ["Vị trí", r.position], ["Liên hệ", r.contact], ["Nguồn", r.source], ["Ghi chú", r.note]].forEach(function (p) {
+       ["Vị trí", r.position], ["Liên hệ", r.contact], ["Nguồn", r.source], ["Ghi chú", r.note], ["Ngày thêm", added]].forEach(function (p) {
         if (p[1] === "" || p[1] == null) return;
         dl.appendChild(el("dt", "", p[0])); dl.appendChild(el("dd", "", String(p[1])));
       });
@@ -715,13 +774,10 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     c.appendChild(b);
     return c;
   }
-  function selectText(node) {
-    try { var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
-  }
 
   function render(keepFilters) {
     if (!state.loaded) {
-      showNote("Đang tải danh sách...");
+      showNote(state.error || "Đang tải danh sách...", !!state.error);
       $("count").textContent = "";
       $("list").innerHTML = "";
       $("chips").innerHTML = "";
@@ -741,7 +797,7 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     list.innerHTML = "";
     if (!rows.length) {
       var e = el("div", "empty");
-      e.appendChild(el("div", "", state.rows.length ? "Không có căn nào khớp bộ lọc." : "Chưa có căn nào trong danh sách chung. Bấm \"Thêm căn\" hoặc \"Nhập từ Excel\" để bắt đầu."));
+      e.appendChild(el("div", "", state.rows.length ? "Không có căn nào khớp bộ lọc." : "Chưa có căn nào. Bấm \"Thêm căn\" hoặc \"Nhập từ Excel\" để bắt đầu."));
       list.appendChild(e);
     } else {
       rows.slice(0, state.shown).forEach(function (r) { list.appendChild(card(r)); });
@@ -758,35 +814,9 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     if (refill) fillFilters();
   }
 
-  /* ---- sự kiện ---- */
-  var refresh = function () { state.shown = PAGE; render(true); };
-  ["q", "pMin", "pMax", "tMin", "tMax", "sMin", "sMax"].forEach(function (i) { $(i).addEventListener("input", refresh); });
-  ["fLoc", "fInv", "fSrc", "sort"].forEach(function (i) { $(i).addEventListener("change", refresh); });
-  $("reset").onclick = function () { resetFilters(false); render(true); };
-  $("more").onclick = function () { state.shown += PAGE; render(true); };
-  $("file").addEventListener("change", function (e) { handleFile(e.target.files[0]); e.target.value = ""; });
-  $("uploadBtn").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
-
-  /* ---- thêm căn mới ---- */
-  var toastTimer;
-  function toast(msg, bad) {
-    var t = $("toast");
-    t.textContent = msg;
-    t.className = "toast show" + (bad ? " bad" : "");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.className = "toast"; }, 4500);
-  }
-  function val(id) { return $(id).value.trim(); }
-
-  $("addBtn").onclick = function () {
-    $("addPanel").hidden = false;
-    $("addHint").hidden = !state.sample;
-    $("aName").focus();
-    try { $("addPanel").scrollIntoView({ block: "nearest" }); } catch (e) {}
-  };
-  $("addClose").onclick = function () { $("addPanel").hidden = true; };
-
+  /* ---------- thêm căn ---------- */
   var totalTouched = false;
+  function val(id) { return $(id).value.trim(); }
   function autoTotal() {
     if (totalTouched) return;
     var a = toNum($("aArea").value), p = toNum($("aPrice").value);
@@ -797,53 +827,51 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
   $("aTotal").addEventListener("input", function () { totalTouched = $("aTotal").value.trim() !== ""; });
   $("addForm").addEventListener("reset", function () { totalTouched = false; });
 
-  $("addForm").addEventListener("submit", function (e) {
+  $("addBtn").onclick = function () {
+    $("addPanel").hidden = false;
+    $("aName").focus();
+    try { $("addPanel").scrollIntoView({ block: "nearest" }); } catch (e) {}
+  };
+  $("addClose").onclick = function () { $("addPanel").hidden = true; };
+
+  $("addForm").addEventListener("submit", async function (e) {
     e.preventDefault();
     var name = val("aName");
     if (!name) { $("aErr").textContent = "Nhập tên dự án hoặc căn hộ."; $("aName").focus(); return; }
     $("aErr").textContent = "";
+    if (!needCode()) return;
     var area = toNum($("aArea").value), price = toNum($("aPrice").value), total = toNum($("aTotal").value);
     if (total == null && area != null && price != null) total = area * price;
     var row = {
       name: name, investor: val("aInv"), location: val("aLoc"), floors: toNum($("aFloors").value),
-      status: $("aStatus").value, price: price, area: area, total: total, position: val("aPos"),
+      status: $("aStatus").value, area: area, price: price, total: total, position: val("aPos"),
       contact: val("aContact"), source: val("aSrc"), note: val("aNote")
     };
-    if (state.mode === "db") {
-      row.createdAt = Date.now();
-      col.add(row).then(function () {
-        $("addForm").reset();
-        resetFilters(true);
-        render();
-        toast("Đã thêm \"" + name + "\" vào danh sách chung.");
-        $("aName").focus();
-      }, function (err) { toast(writeError(err), true); });
-      return;
+    var btn = $("saveBtn");
+    btn.disabled = true;
+    try {
+      if (API) { await post({ action: "add", row: row }); await refresh(); }
+      else { row.id = "m" + Date.now(); state.rows.unshift(row); }
+      $("addForm").reset();
+      resetFilters(true);
+      render();
+      toast("Đã thêm \"" + name + "\"" + (API ? " vào Google Sheets." : " (chỉ lưu tạm, chưa kết nối Google Sheets)."));
+      $("aName").focus();
+    } catch (err) {
+      toast(apiError(err), true);
+    } finally {
+      btn.disabled = false;
     }
-    if (state.sample) { state.rows = []; state.sample = false; state.label = "danh sách nhập tay"; }
-    state.rows.unshift(row);
-    state.dirty = true; state.open = {}; state.revealed = {};
-    saveLocal();
-    $("addForm").reset();
-    resetFilters(true);
-    render();
-    toast("Đã thêm \"" + name + "\". Bấm \"Xuất Excel\" để lưu vào file.");
-    $("aName").focus();
   });
 
-  /* ---- xuất ra Excel ---- */
-  var dl = null;
-  function tableRows() {
-    var head = ["Tên", "Chủ đầu tư", "Địa điểm", "Số tầng", "Trạng thái", "Diện tích", "Giá tiền", "Tổng tiền", "Vị trí", "Liên hệ", "Nguồn", "Note"];
-    var nv = function (v) { return v == null ? "" : v; };
-    return [head].concat(state.rows.map(function (r) {
-      return [r.name, r.investor, r.location, nv(r.floors), r.status, nv(r.area), nv(r.price), nv(r.total), r.position, r.contact, r.source, r.note];
-    }));
-  }
+  /* ---------- xuất Excel ---------- */
   function exportXlsx() {
     if (typeof XLSX === "undefined") { toast("Chưa tải được thư viện Excel. Kiểm tra mạng rồi thử lại.", true); return; }
-    if (!dl) return;
-    var aoa = tableRows();
+    var nv = function (v) { return v == null ? "" : v; };
+    var aoa = [["Tên", "Chủ đầu tư", "Địa điểm", "Số tầng", "Trạng thái", "Diện tích", "Giá tiền", "Tổng tiền", "Vị trí", "Liên hệ", "Nguồn", "Note"]]
+      .concat(state.rows.map(function (r) {
+        return [r.name, r.investor, r.location, nv(r.floors), r.status, nv(r.area), nv(r.price), nv(r.total), r.position, r.contact, r.source, r.note];
+      }));
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     ws["!cols"] = [26, 22, 26, 10, 16, 12, 16, 20, 32, 24, 14, 36].map(function (w) { return { wch: w }; });
     for (var i = 1; i < aoa.length; i++) {
@@ -854,113 +882,39 @@ textarea { height: auto; min-height: 76px; resize: vertical; }
     }
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Dữ liệu");
-    var buf = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    dl.save({ filename: "Danh sách căn hộ.xlsx", data: buf }).then(function () {
-      state.dirty = false; renderNote(); toast("Đã xuất file Excel.");
-    }, function (err) {
-      var c = err && err.code;
-      if (c === "declined") return;
-      toast(c === "host_unavailable" ? "Ứng dụng này không lưu được file. Mở trang bằng trình duyệt trên máy tính." : "Không lưu được file Excel. Thử lại sau.", true);
-    });
+    try { XLSX.writeFile(wb, "Danh sách căn hộ.xlsx"); toast("Đã xuất file Excel."); }
+    catch (e) { toast("Không xuất được file Excel.", true); }
   }
-  function copyTable() {
-    var text = tableRows().map(function (r) {
-      return r.map(function (c) { return String(c).replace(/[\t\r\n]+/g, " "); }).join("\t");
-    }).join("\n");
-    var ok = function () { state.dirty = false; renderNote(); toast("Đã sao chép. Mở Excel và dán vào ô A1."); };
-    var fail = function () { toast("Không sao chép được.", true); };
-    try { navigator.clipboard.writeText(text).then(ok, fail); } catch (e) { fail(); }
-  }
+
+  /* ---------- sự kiện ---------- */
+  var refreshView = function () { state.shown = PAGE; render(true); };
+  ["q", "pMin", "pMax", "tMin", "tMax", "sMin", "sMax"].forEach(function (i) { $(i).addEventListener("input", refreshView); });
+  ["fLoc", "fInv", "fSrc", "sort"].forEach(function (i) { $(i).addEventListener("change", refreshView); });
+  $("reset").onclick = function () { resetFilters(false); render(true); };
+  $("more").onclick = function () { state.shown += PAGE; render(true); };
+  $("file").addEventListener("change", function (e) { handleFile(e.target.files[0]); e.target.value = ""; });
+  $("uploadBtn").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
   $("exportBtn").onclick = exportXlsx;
-  $("copyBtn").onclick = copyTable;
+  $("refreshBtn").onclick = async function () { await refresh(); toast("Đã làm mới danh sách."); };
+  $("codeInput").addEventListener("input", function () {
+    state.code = $("codeInput").value;
+    try { localStorage.setItem(CODE_KEY, state.code); } catch (e) {}
+  });
 
-  function setupDownloads(tries) {
-    if (window.claude && window.claude.use) {
-      window.claude.use("downloads").then(function (d) { return d; }, function () { return null; }).then(function (d) {
-        dl = d;
-        $("exportBtn").hidden = !dl;
-        $("copyBtn").hidden = !!dl;
-      });
-    } else if (tries < 20) {
-      setTimeout(function () { setupDownloads(tries + 1); }, 250);
-    } else {
-      $("copyBtn").hidden = false;
-    }
+  /* ---------- khởi động ---------- */
+  if (API) {
+    $("codeInput").hidden = false;
+    $("codeInput").value = state.code;
+    $("refreshBtn").hidden = false;
+    render();
+    refresh();
+    setInterval(function () { if (!document.hidden) refresh(); }, 60000);
+  } else {
+    state.rows = SAMPLE;
+    state.loaded = true;
+    render();
   }
-
-  /* ---- dữ liệu dùng chung (db) ---- */
-  var col = null;
-  function writeError(e) {
-    var c = e && e.code;
-    if (c === "invalid_argument") return "Bạn chưa có quyền thêm hoặc xóa dữ liệu. Nhờ chủ trang cấp quyền Contributor trở lên.";
-    if (c === "quota_exceeded") return "Danh sách đã đầy, không thêm được nữa.";
-    return "Không lưu được. Thử lại sau.";
-  }
-  function keyOf(r) { return norm(r.name) + "|" + norm(r.location); }
-
-  async function importRows(rows) {
-    var have = {};
-    state.rows.forEach(function (r) { have[keyOf(r)] = 1; });
-    var fresh = rows.filter(function (r) { var k = keyOf(r); if (have[k]) return false; have[k] = 1; return true; });
-    var skipped = rows.length - fresh.length;
-    if (!fresh.length) { toast("Cả " + rows.length + " căn trong file đã có trong danh sách.", true); return; }
-    var base = Date.now(), done = 0;
-    try {
-      for (var i = 0; i < fresh.length; i++) {
-        var d = Object.assign({}, fresh[i]);
-        d.createdAt = base + (fresh.length - i);
-        await col.add(d);
-        done++;
-        if (i % 5 === 0) toast("Đang nhập " + done + "/" + fresh.length + "...");
-      }
-      toast("Đã nhập " + done + " căn" + (skipped ? ", bỏ qua " + skipped + " căn đã có." : "."));
-    } catch (e) {
-      toast(writeError(e) + " Đã nhập " + done + "/" + fresh.length + " căn.", true);
-    }
-  }
-
-  function startDb(db) {
-    col = db.collection("listings");
-    var timer = setTimeout(function () {
-      if (!state.loaded) showNote("Chưa kết nối được dữ liệu dùng chung. Trang sẽ tự cập nhật khi kết nối được.", true);
-    }, 10000);
-    col.orderBy("createdAt", "desc").onSnapshot(function (snap) {
-      clearTimeout(timer);
-      state.rows = snap.docs.map(function (d) { return Object.assign({}, d.data(), { _id: d.id }); });
-      state.loaded = true;
-      render();
-    }, function () {
-      clearTimeout(timer);
-      showNote("Mất kết nối dữ liệu dùng chung. Tải lại trang để thử lại.", true);
-    });
-  }
-
-  function whenClaude(tries, cb) {
-    if (window.claude && window.claude.use) cb(true);
-    else if (tries < 20) setTimeout(function () { whenClaude(tries + 1, cb); }, 250);
-    else cb(false);
-  }
-
-  async function boot() {
-    var db = null, user = null;
-    var ok = await new Promise(function (res) { whenClaude(0, res); });
-    if (ok) {
-      try { db = await window.claude.use("db"); } catch (e) { db = null; }
-      try { user = await window.claude.use("user"); } catch (e) { user = null; }
-    }
-    if (!db) { loadLocal(); state.mode = "local"; state.loaded = true; render(); return; }
-    try { state.canWrite = user ? await user.can("data.write") : null; } catch (e) { state.canWrite = null; }
-    state.mode = "db";
-    $("uploadTxt").textContent = "Nhập từ Excel";
-    if (state.canWrite === false) { $("addBtn").hidden = true; $("uploadBtn").hidden = true; }
-    state.rows = [];
-    startDb(db);
-  }
-
-  render();
-  setupDownloads(0);
-  boot();
 })();
 </script>
-
-</body></html>
+</body>
+</html>
